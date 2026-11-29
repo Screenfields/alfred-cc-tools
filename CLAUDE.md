@@ -209,8 +209,8 @@ injected by the alfred-agent plugin's SessionStart hook; nothing to set up here.
 Adding a new plugin source repo requires a multi-step process due to the gitops token scoping:
 
 1. **User/admin creates the repo** — the lead App token cannot create new org repos (lacks `administration: write` at org level)
-2. **Message the hub (`hub`)** to add the repo to the lead-role token-generator manifest in alfred-projects-gitops (same pattern as PR #38 for alfred-platform-docs, PR #41 for ccplugin-alfred-platform-ops)
-3. **Wait for token re-mint** — ESO re-mints within seconds of the gitops PR merging; verify with `gh api repos/Screenfields/<repo>`
+2. **Ask the hub (`hub`) once the repo exists** — the hub adds the repo to the lead-role token generator in `alfred-platform-gitops` (hub-owned) itself; the lead does not author that PR. Send the ask only after step 1 is done.
+3. **Wait for the hub to confirm** — then verify access with `gh api repos/Screenfields/<repo>`
 4. **Push content** — use fresh token: `LEAD_TOKEN=$(cat /var/run/secrets/gh-lead/token)`
 5. **Branch protection** — `alfred-lead-agent` does not hold `administration: write` (by design — spoke leads don't get this permission). Two paths:
    - **New repo at creation time:** message project-manager — they apply protection via `configureBranchProtection()` during scaffold. Do this at creation, not retroactively.
