@@ -1,9 +1,12 @@
+# No path filter on the pull_request trigger, on purpose: the job
+# "Validate marketplace.json" is a required status check on main
+# (owner decision alfred-platform#1645). A required check that is skipped by a
+# filter never reports, so PRs outside the filter would stay "expected" and
+# block merging. Do not restore `paths:` as an optimisation.
 name: Validate Marketplace
 
 on:
   pull_request:
-    paths:
-      - '.claude-plugin/marketplace.json'
 
 jobs:
   validate:
